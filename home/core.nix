@@ -19,6 +19,7 @@
     hasura-cli # could be in explore only
     heroku
     # nerdfonts
+    postgresql # psql client
     # nix-prefetch-git
     # nix-prefetch-github
     # procs
@@ -33,6 +34,9 @@
       enable = true;
       defaultEditor = true;
       vimAlias = true;
+      # explicit: home-manager changed the default to false for stateVersion >= 26.05
+      withPython3 = true;
+      withRuby = true;
     };
 
     direnv = {
@@ -57,8 +61,10 @@
       enable = true;
       defaultCommand = "fd --type file --color=always --hidden --exclude=.git";
       defaultOptions = [ "--ansi" ];
-      fileWidgetCommand = "fd --type file --color=always --hidden --exclude=.git";
-      changeDirWidgetCommand = "fd --type directory --color=always --hidden --exclude=.git";
+      fileWidget.command = "fd --type file --color=always --hidden --exclude=.git";
+      changeDirWidget.command = "fd --type directory --color=always --hidden --exclude=.git";
+      # mcfly owns Ctrl-R
+      historyWidget.command = "";
     };
     
     kitty = {
