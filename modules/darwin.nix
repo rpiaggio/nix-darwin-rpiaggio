@@ -5,6 +5,7 @@
     git
     neovim
     nixd # nix language server
+    tree
   ];
   environment.variables = {
     EDITOR = "nvim";

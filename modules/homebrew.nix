@@ -33,9 +33,9 @@
     # ];
 
     # `brew install`
-    # TODO Feel free to add your favorite apps here.
+    # Policy: CLI tools go in environment.systemPackages (modules/darwin.nix),
+    # not here. Only GUI .app bundles live in Homebrew, under `casks` below.
     brews = [
-      "tree"
     #   "wget" # download tool
     #   "curl" # no not install curl via nixpkgs, it's not working well on macOS!
     #   "aria2" # download tool
