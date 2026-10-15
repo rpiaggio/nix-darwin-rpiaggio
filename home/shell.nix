@@ -74,13 +74,12 @@
     # ripgrep aliases
     ss = "rg -t scala";
     sj = "rg -t java";
-    sjs = "rt -t scala -t java";
+    sjs = "rg -t scala -t java";
     bss = "batgrep -t scala";
     man = "batman";
 
     top = "btm -b";
     batz = "bat ~/.zshrc";
-    oldbatz = "bat ~/old-laptop/.zshrc";
 
     # View/Delete local tracking branches no longer on remote
     viewLocal = "git for-each-ref --format='%(if:equals=[gone])%(upstream:track)%(then)%(refname:short)%(end)' refs/heads";

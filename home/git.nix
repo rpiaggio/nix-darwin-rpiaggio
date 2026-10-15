@@ -31,18 +31,16 @@
       ];
 
       settings = {
-        user = { # TODO replace with your own name & email
+        user = {
           name = "Raúl Piaggio";
           email = "rpiaggio@gemini.edu";
         };
 
-        extraConfig = {
-          init.defaultBranch = "main";
-          push.autoSetupRemote = true;
-          core.editor = "nvim";
-        };
+        init.defaultBranch = "main";
+        push.autoSetupRemote = true;
+        core.editor = "nvim";
 
-        aliases = {
+        alias = {
           # common aliases
           br = "branch";
           co = "checkout";

@@ -7,14 +7,11 @@
     bat
     bat-extras.batman
     bat-extras.batgrep
-    # bottom
+    bottom # system monitor (btm)
     # du-dust
     duf # disk usage
     fd
     firebase-tools # could be in explore only
-    # fish
-    # fishPlugins.fzf-fish
-    # fishPlugins.z
     glow  # markdown previewer in terminal
     hasura-cli # could be in explore only
     heroku
@@ -23,7 +20,7 @@
     # nix-prefetch-git
     # nix-prefetch-github
     # procs
-    # ripgrep
+    ripgrep
     # zoxide
     zulu17
   ];
@@ -42,7 +39,6 @@
     direnv = {
       enable = true;
       enableBashIntegration = true;
-      # enableFishIntegration = true; readonly - always enabled
       enableZshIntegration = true;
       nix-direnv.enable = true;
     };
@@ -69,12 +65,8 @@
     
     kitty = {
       enable = true;
-      # settings = {
-      #   shell = "/etc/profiles/per-user/todd.burnside/bin/fish --login --interactive";
-      # };
       shellIntegration = {
         enableBashIntegration = true;
-        enableFishIntegration = true;
         enableZshIntegration = true;
       };
       font = {
