@@ -26,6 +26,10 @@
     #  WeatherBug = 1059074180;
     };
 
+    taps = [
+      "hovancik/stretchly"
+    ];
+
     # taps = [
     #   "homebrew/cask-fonts"
     #   "homebrew/services"
@@ -67,10 +71,9 @@
       "monitorcontrol"
       # "obsidian"
       "scroll-reverser"
-      {
-        name = "stretchly";
-	args = { no_quarantine = true; };
-      }
+      # From the author's tap: the official cask was disabled on 2026-09-01
+      # because the app is unsigned. Quarantine is cleared in modules/system.nix.
+      "hovancik/stretchly/stretchly"
 
       # # IM & audio & remote desktop & meeting
       # "telegram"

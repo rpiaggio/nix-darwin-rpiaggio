@@ -20,6 +20,12 @@
       # activateSettings -u will reload the settings from the database and apply them to the current session,
       # so we do not need to logout and login again to make the changes take effect.
       sudo -u ${username} /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+
+      # Stretchly is unsigned and Homebrew quarantines it on every install or upgrade,
+      # which macOS reports as "damaged". Homebrew no longer has a no-quarantine option.
+      if [ -d /Applications/Stretchly.app ]; then
+        /usr/bin/xattr -dr com.apple.quarantine /Applications/Stretchly.app || true
+      fi
     '';
 
     defaults = {
