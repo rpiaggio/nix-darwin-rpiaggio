@@ -12,4 +12,12 @@ if ! tmux has-session -t "=$name" 2>/dev/null; then
   tmux send-keys -t "$name" "sbt $*" Enter
 fi
 
+hint="Leave it running: Ctrl-b d. Quit: exit sbt, then exit the shell."
+
+# Shown before attaching, so it is on screen again after detaching.
+echo "tsbt '$name'. $hint"
+
+# Shown in the status line once attached.
+(sleep 0.5; tmux display-message -t "=$name:" -d 6000 "$hint") &!
+
 exec tmux attach-session -t "=$name"
