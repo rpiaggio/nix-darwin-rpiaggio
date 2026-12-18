@@ -66,6 +66,12 @@
     # ];
   };
 
+  programs.tmux = {
+    enable = true;
+    historyLimit = 50000;
+    mouse = true;
+  };
+
   programs.bash.enable = true; # see note on other shells below
 
   home.shellAliases = {

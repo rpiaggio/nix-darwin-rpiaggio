@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Kills a stuck observe_web_server JVM (the one started by `sbt observe_web_server/reStart`).
+# Tries SIGTERM first, escalates to SIGKILL after a grace period.
+set -euo pipefail
+
+pattern='java .*observe/web/server/target/'
+grace=${1:-3}
+
+pids=$(pgrep -f "$pattern" || true)
+if [[ -z $pids ]]; then
+  echo "No observe_web_server process running."
+  exit 0
+fi
+
+for pid in $pids; do
+  echo "Killing observe_web_server PID $pid"
+  kill "$pid" 2>/dev/null || true
+done
+
+sleep "$grace"
+
+for pid in $pids; do
+  if kill -0 "$pid" 2>/dev/null; then
+    echo "PID $pid ignored SIGTERM, sending SIGKILL"
+    kill -9 "$pid" 2>/dev/null || true
+  fi
+done
+
+sleep 0.5
+remaining=$(pgrep -f "$pattern" || true)
+if [[ -n $remaining ]]; then
+  echo "Still running: $remaining" >&2
+  exit 1
+fi
+echo "Done."

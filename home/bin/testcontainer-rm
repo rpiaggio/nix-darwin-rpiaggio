@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ids=$(docker ps -aq --filter "name=^testcontainer")
+
+if [ -z "$ids" ]; then
+  echo "No containers starting with 'testcontainer'"
+  exit 0
+fi
+
+docker rm -f $ids

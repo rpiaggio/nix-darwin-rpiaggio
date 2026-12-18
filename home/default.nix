@@ -1,4 +1,4 @@
-{ username, ... }:
+{ config, username, ... }:
 
 {
   # import sub modules
@@ -23,6 +23,11 @@
     # the Home Manager release notes for a list of state version
     # changes in each release.
     stateVersion = "23.11";
+
+    # ~/bin is the live `home/bin` folder of this repo, not a copy in the
+    # store, so a script is edited in place and needs no rebuild.
+    file."bin".source = config.lib.file.mkOutOfStoreSymlink
+      "${config.home.homeDirectory}/.config/nix-darwin/home/bin";
   };
 
   # Let Home Manager install and manage itself.
