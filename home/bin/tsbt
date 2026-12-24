@@ -1,18 +1,24 @@
 #!/usr/bin/env zsh
-# sbt inside a tmux session named after the current directory, so that Claude
-# can type into it and read it. Run again to reattach.
+# An sbt client inside a tmux session named after the current directory, so
+# that Claude can type into it and read it. Run again to reattach.
 # The whole session is logged to /tmp/tsbt-<name>.log.
 # Arguments are passed to sbt.
+#
+# It is a client (sbt --client) of the sbt server of the build, the one Metals
+# uses, so there is one build to reload and one compiler on the target
+# directories. With no server running it starts one, from this shell's
+# environment.
 
 name="${PWD:t:gs/./_}"
 
 if ! tmux has-session -t "=$name" 2>/dev/null; then
   tmux new-session -d -s "$name" -c "$PWD"
   tmux pipe-pane -t "$name" -o "cat >> /tmp/tsbt-$name.log"
-  tmux send-keys -t "$name" "sbt $*" Enter
+  tmux send-keys -t "$name" "sbt --client $*" Enter
 fi
 
-hint="Leave it running: Ctrl-b d. Quit: exit sbt, then exit the shell."
+# `shutdown` would stop the server, which Metals uses too.
+hint="Leave it running: Ctrl-b d. Quit: exit (not shutdown), then exit the shell."
 
 # Shown before attaching, so it is on screen again after detaching.
 echo "tsbt '$name'. $hint"

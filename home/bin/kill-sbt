@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Kills the sbt server of the project in the current directory (run from the project root).
+# The server is the process holding the socket named in project/target/active.json, so
+# clients of it, such as the Metals bridge, are left alone.
+# Tries SIGTERM first, escalates to SIGKILL after a grace period.
+set -euo pipefail
+
+active=project/target/active.json
+grace=${1:-3}
+
+if [[ ! -f $active ]]; then
+  echo "No $active here: no sbt server was started for this directory."
+  exit 0
+fi
+
+socket=$(sed -E 's|.*local://([^"]*)".*|\1|' "$active")
+
+pids=$(lsof -U 2>/dev/null | grep -F "$socket" | awk '{print $2}' | sort -u || true)
+if [[ -z $pids ]]; then
+  echo "No sbt server running for $PWD."
+  exit 0
+fi
+
+for pid in $pids; do
+  echo "Killing sbt server PID $pid"
+  kill "$pid" 2>/dev/null || true
+done
+
+sleep "$grace"
+
+for pid in $pids; do
+  if kill -0 "$pid" 2>/dev/null; then
+    echo "PID $pid ignored SIGTERM, sending SIGKILL"
+    kill -9 "$pid" 2>/dev/null || true
+  fi
+done
+
+sleep 0.5
+for pid in $pids; do
+  if kill -0 "$pid" 2>/dev/null; then
+    echo "Still running: $pid" >&2
+    exit 1
+  fi
+done
+echo "Done."
